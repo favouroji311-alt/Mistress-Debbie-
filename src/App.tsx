@@ -26,7 +26,6 @@ import { SERVICE_PRICES, KINK_CATEGORIES, GALLERY_ITEMS, RULES_OF_THE_DUNGEON } 
 import { BookingInquiry } from './types';
 import { GalleryGrid } from './components/GalleryGrid';
 import { BookingForm } from './components/BookingForm';
-import { BookingManager } from './components/BookingManager';
 import { AboutMe } from './components/AboutMe';
 import { SafetyConsent } from './components/SafetyConsent';
 
@@ -35,7 +34,7 @@ const HERO_BG = "/src/assets/images/dominatrix_hero_1784185622281.jpg";
 
 export default function App() {
   const [inquiries, setInquiries] = useState<BookingInquiry[]>([]);
-  const [activeTab, setActiveTab] = useState<'home' | 'about' | 'safety' | 'gallery' | 'rates' | 'rules' | 'admin'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'about' | 'safety' | 'gallery' | 'rates' | 'rules'>('home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showAgeVerification, setShowAgeVerification] = useState(true);
 
@@ -53,20 +52,6 @@ export default function App() {
 
   const handleAddInquiry = (newInq: BookingInquiry) => {
     const updated = [newInq, ...inquiries];
-    setInquiries(updated);
-    localStorage.setItem('debbie_inquiries', JSON.stringify(updated));
-  };
-
-  const handleUpdateStatus = (id: string, status: 'Approved' | 'Declined') => {
-    const updated = inquiries.map(inq => 
-      inq.id === id ? { ...inq, status } : inq
-    );
-    setInquiries(updated);
-    localStorage.setItem('debbie_inquiries', JSON.stringify(updated));
-  };
-
-  const handleDeleteInquiry = (id: string) => {
-    const updated = inquiries.filter(inq => inq.id !== id);
     setInquiries(updated);
     localStorage.setItem('debbie_inquiries', JSON.stringify(updated));
   };
@@ -160,7 +145,6 @@ export default function App() {
               { id: 'gallery', label: 'THEMED SESSIONS' },
               { id: 'rates', label: 'RATES & SERVICES' },
               { id: 'rules', label: 'DUNGEON RULES' },
-              { id: 'admin', label: 'ADMIN LOGS' },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -220,7 +204,6 @@ export default function App() {
                   { id: 'gallery', label: 'THEMED SESSIONS' },
                   { id: 'rates', label: 'RATES & SERVICES' },
                   { id: 'rules', label: 'DUNGEON RULES' },
-                  { id: 'admin', label: 'ADMIN LOGS' },
                 ].map((tab) => (
                   <button
                     key={tab.id}
@@ -567,22 +550,6 @@ export default function App() {
                   </div>
                 </div>
               </div>
-            </motion.div>
-          )}
-
-          {activeTab === 'admin' && (
-            <motion.div
-              key="admin-tab"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              className="max-w-2xl mx-auto"
-            >
-              <BookingManager 
-                inquiries={inquiries}
-                onUpdateStatus={handleUpdateStatus}
-                onDeleteInquiry={handleDeleteInquiry}
-              />
             </motion.div>
           )}
         </AnimatePresence>
