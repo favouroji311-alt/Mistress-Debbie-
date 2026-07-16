@@ -72,6 +72,34 @@ export const BookingForm: React.FC<BookingFormProps> = ({ onAddInquiry }) => {
     onAddInquiry(newInquiry);
     setSuccessMsg(true);
 
+    // Construct and trigger direct email submission via mailto link
+    const mailtoSubject = encodeURIComponent(`[SERVITUDE APPLICATION] - ${name.toUpperCase()}`);
+    const mailtoBody = encodeURIComponent(
+      `MISTRESS DEBBIE SERVITUDE APPLICATION SCROLL\n` +
+      `==========================================\n` +
+      `SUBMISSIVE ALIAS/NAME: ${name.toUpperCase()}\n` +
+      `EMAIL ADDRESS: ${email}\n` +
+      `TELEGRAM HANDLE: ${telegram ? '@' + telegram : 'NONE SPECIFIED'}\n` +
+      `ZANGI ENCRYPTED ID: ${zangi || 'NONE SPECIFIED'}\n` +
+      `REQUESTED SESSION DURATION: ${selectedDuration} (BASE PRICE: €${basePrice})\n` +
+      `PROPOSED DATE: ${sessionDate || 'NOT SPECIFIED'}\n` +
+      `PROPOSED TIME: ${sessionTime || 'NOT SPECIFIED'}\n` +
+      `SELECTED DISCIPLINES:\n${selectedFetishes.length > 0 ? selectedFetishes.map(f => `- ${f.toUpperCase()}`).join('\n') : 'NONE SELECTED'}\n\n` +
+      `HARD LIMITS & PHOBIAS:\n${hardLimits || 'NONE SPECIFIED'}\n\n` +
+      `SPECIAL REQUESTS & TRIBUTES:\n${specialRequests || 'NONE SPECIFIED'}\n\n` +
+      `------------------------------------------\n` +
+      `THE SUBMISSIVE HAS FULLY ACCEPTED ALL RULES AND SAFETY PROTOCOLS.\n` +
+      `SUBMITTED AT: ${new Date().toLocaleDateString()}`
+    );
+
+    // Open mailto link to email directly
+    const mailtoUrl = `mailto:dominitrixdebbie@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+    
+    // Trigger the mailto click safely
+    const mailtoLink = document.createElement('a');
+    mailtoLink.href = mailtoUrl;
+    mailtoLink.click();
+
     // Reset form
     setName('');
     setEmail('');
