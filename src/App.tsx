@@ -40,7 +40,7 @@ export default function App() {
 
   // Load inquiries from localStorage if available
   useEffect(() => {
-    const saved = localStorage.getItem('debbie_inquiries');
+    const saved = localStorage.getItem('bella_inquiries');
     if (saved) {
       try {
         setInquiries(JSON.parse(saved));
@@ -53,7 +53,7 @@ export default function App() {
   const handleAddInquiry = (newInq: BookingInquiry) => {
     const updated = [newInq, ...inquiries];
     setInquiries(updated);
-    localStorage.setItem('debbie_inquiries', JSON.stringify(updated));
+    localStorage.setItem('bella_inquiries', JSON.stringify(updated));
   };
 
   const handleAgeVerify = (verified: boolean) => {
@@ -90,7 +90,7 @@ export default function App() {
 
               <div className="space-y-2">
                 <h2 className="text-3xl font-black text-white tracking-tighter uppercase font-sans">ADULT CHAMBER</h2>
-                <p className="text-xs font-mono text-[#ff0000] tracking-widest uppercase font-bold">[MISTRESS DEBBIE PORTFOLIO]</p>
+                <p className="text-xs font-mono text-[#ff0000] tracking-widest uppercase font-bold">[MISTRESS BELLA PORTFOLIO]</p>
               </div>
 
               <p className="text-xs text-zinc-400 leading-relaxed font-mono text-left bg-black border border-white/5 p-4 rounded-none">
@@ -128,10 +128,10 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <span className="px-4 py-2.5 bg-[#ff0000] text-black font-black font-mono tracking-tighter text-xl rounded-none leading-none select-none">
-              D
+              B
             </span>
             <div>
-              <h1 className="text-xl font-black text-white tracking-tighter uppercase leading-none font-sans">MISTRESS DEBBIE</h1>
+              <h1 className="text-xl font-black text-white tracking-tighter uppercase leading-none font-sans">MISTRESS BELLA</h1>
               <p className="text-[9px] font-mono text-[#ff0000] tracking-[0.2em] uppercase mt-1 font-bold">[PROFESSIONAL DOMINATRIX]</p>
             </div>
           </div>
@@ -140,7 +140,7 @@ export default function App() {
           <nav className="hidden lg:flex items-center bg-black border border-white/10 p-1 rounded-none">
             {[
               { id: 'home', label: 'SANCTUARY' },
-              { id: 'about', label: 'ABOUT DEBBIE' },
+              { id: 'about', label: 'ABOUT BELLA' },
               { id: 'safety', label: 'SAFETY & CONSENT' },
               { id: 'gallery', label: 'THEMED SESSIONS' },
               { id: 'rates', label: 'RATES & SERVICES' },
@@ -199,7 +199,7 @@ export default function App() {
               <div className="px-4 py-4 space-y-2">
                 {[
                   { id: 'home', label: 'SANCTUARY' },
-                  { id: 'about', label: 'ABOUT DEBBIE' },
+                  { id: 'about', label: 'ABOUT BELLA' },
                   { id: 'safety', label: 'SAFETY & CONSENT' },
                   { id: 'gallery', label: 'THEMED SESSIONS' },
                   { id: 'rates', label: 'RATES & SERVICES' },
@@ -256,7 +256,7 @@ export default function App() {
                 <div className="absolute inset-0">
                   <img
                     src={HERO_BG}
-                    alt="Debbie Dungeon Hero"
+                    alt="Bella Dungeon Hero"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover opacity-30 filter brightness-50 contrast-125"
                   />
@@ -274,7 +274,7 @@ export default function App() {
                   </h2>
  
                   <p className="text-xs md:text-sm text-zinc-400 leading-relaxed font-mono uppercase">
-                    WELCOME TO THE PRIVATE DIGITAL DOMAIN OF DOMINATRIX DEBBIE. ELEVATING CLASSIC BDSM PROTOCOLS THROUGH BESPOKE CONDITIONING, HIGH-IMPACT CALIBRATION, AND PROFOUND FINANCIAL SUBMISSION LOOPS. SELECT YOUR SERVITUDE OPTIONS AND APPLY BELOW.
+                    WELCOME TO THE PRIVATE DIGITAL DOMAIN OF DOMINATRIX BELLA. ELEVATING CLASSIC BDSM PROTOCOLS THROUGH BESPOKE CONDITIONING, HIGH-IMPACT CALIBRATION, AND PROFOUND FINANCIAL SUBMISSION LOOPS. SELECT YOUR SERVITUDE OPTIONS AND APPLY BELOW.
                   </p>
  
                   <div className="flex flex-wrap gap-3 pt-2">
@@ -303,7 +303,7 @@ export default function App() {
               <div className="space-y-6">
                 <div className="text-center space-y-2">
                   <h3 className="text-3xl md:text-5xl font-black text-white tracking-tighter uppercase font-sans">CURATED KINK & DOMINATION</h3>
-                  <p className="text-xs font-mono text-zinc-500 uppercase tracking-widest font-bold mt-1">[MISTRESS DEBBIE'S SPECIALIZED DISCIPLINES]</p>
+                  <p className="text-xs font-mono text-zinc-500 uppercase tracking-widest font-bold mt-1">[MISTRESS BELLA'S SPECIALIZED DISCIPLINES]</p>
                 </div>
  
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -350,8 +350,8 @@ export default function App() {
                   <div className="grid grid-cols-2 gap-3 min-w-[280px]">
                     <div className="p-4 bg-[#0a0a0a] border border-white/5 rounded-none space-y-1">
                       <span className="text-[9px] font-mono text-zinc-500 uppercase font-bold">[TELEGRAM]</span>
-                      <a href="https://t.me/dominitrixdebbie" target="_blank" rel="noreferrer" className="text-xs text-[#ff0000] font-mono hover:underline hover:text-white block truncate uppercase font-bold">
-                        @dominitrixdebbie
+                      <a href="https://t.me/dominitrixbella" target="_blank" rel="noreferrer" className="text-xs text-[#ff0000] font-mono hover:underline hover:text-white block truncate uppercase font-bold">
+                        @dominitrixbella
                       </a>
                     </div>
                     <div className="p-4 bg-[#0a0a0a] border border-white/5 rounded-none space-y-1">
@@ -362,8 +362,8 @@ export default function App() {
                     </div>
                     <div className="p-4 bg-[#0a0a0a] border border-white/5 rounded-none space-y-1 col-span-2">
                       <span className="text-[9px] font-mono text-zinc-500 uppercase font-bold">[MISTRESS EMAIL]</span>
-                      <a href="mailto:dominitrixdebbie@gmail.com" className="text-xs text-[#ff0000] font-mono hover:underline hover:text-white block truncate uppercase font-bold">
-                        dominitrixdebbie@gmail.com
+                      <a href="mailto:dominitrixbella@gmail.com" className="text-xs text-[#ff0000] font-mono hover:underline hover:text-white block truncate uppercase font-bold">
+                        dominitrixbella@gmail.com
                       </a>
                     </div>
                   </div>
@@ -516,7 +516,7 @@ export default function App() {
               <div className="text-center space-y-2">
                 <h2 className="text-4xl md:text-5xl font-black text-white tracking-tighter uppercase font-sans">DUNGEON RULES & SAFETY PROTOCOLS</h2>
                 <p className="text-xs font-mono text-zinc-500 tracking-widest uppercase font-bold mt-1">
-                  [BEFORE APPROACHING MISTRESS DEBBIE, THE SUBMISSIVE MUST ACKNOWLEDGE AND ACCEPT THE CORE RULES]
+                  [BEFORE APPROACHING MISTRESS BELLA, THE SUBMISSIVE MUST ACKNOWLEDGE AND ACCEPT THE CORE RULES]
                 </p>
               </div>
 
@@ -546,7 +546,7 @@ export default function App() {
                   <AlertTriangle className="shrink-0 text-[#ff0000] mt-0.5" size={16} />
                   <div>
                     <strong className="block text-[#ff0000] font-black uppercase mb-1">[SAFETY PROTOCOL & BOUNDARIES]</strong>
-                    MISTRESS DEBBIE RUNS A COMPLETELY SAFE, PROFESSIONAL SANCTUARY ENVIRONMENT. ZERO-TOLERANCE POLICY FOR ILLEGAL SOLICITATION OR BOUNDARY INFRINGEMENT. SAFE WORDS AND PROTOCOLS ARE DESIGNED TO BE ESTABLISHED PRIOR TO SESSION START.
+                    MISTRESS BELLA RUNS A COMPLETELY SAFE, PROFESSIONAL SANCTUARY ENVIRONMENT. ZERO-TOLERANCE POLICY FOR ILLEGAL SOLICITATION OR BOUNDARY INFRINGEMENT. SAFE WORDS AND PROTOCOLS ARE DESIGNED TO BE ESTABLISHED PRIOR TO SESSION START.
                   </div>
                 </div>
               </div>
@@ -575,8 +575,32 @@ export default function App() {
       <footer className="bg-black border-t border-white/10 py-12 mt-20 text-center">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <div className="flex justify-center items-center gap-2">
-            <span className="text-xs font-mono text-[#ff0000] font-black tracking-widest uppercase font-mono">MISTRESS DEBBIE SANCTUARY © 2026</span>
+            <span className="text-xs font-mono text-[#ff0000] font-black tracking-widest uppercase font-mono">MISTRESS BELLA SANCTUARY © 2026</span>
           </div>
+
+          {/* Social Handle Links */}
+          <div className="flex flex-wrap justify-center items-center gap-6 text-[10px] font-mono tracking-widest uppercase py-2">
+            <a 
+              href="https://t.me/dominitrixbella" 
+              target="_blank" 
+              rel="noreferrer" 
+              className="flex items-center gap-1.5 text-zinc-500 hover:text-[#ff0000] transition-colors font-bold"
+            >
+              <Send size={11} /> TELEGRAM: @DOMINITRIXBELLA
+            </a>
+            <span className="text-zinc-800 hidden sm:inline">|</span>
+            <a 
+              href="mailto:dominitrixbella@gmail.com" 
+              className="flex items-center gap-1.5 text-zinc-500 hover:text-[#ff0000] transition-colors font-bold"
+            >
+              <Mail size={11} /> EMAIL: DOMINITRIXBELLA@GMAIL.COM
+            </a>
+            <span className="text-zinc-800 hidden sm:inline">|</span>
+            <div className="flex items-center gap-1.5 text-zinc-500 font-bold select-all">
+              <LockKeyhole size={11} /> ZANGI SECURE: 5567253964
+            </div>
+          </div>
+
           <p className="text-[10px] font-mono text-zinc-600 max-w-2xl mx-auto leading-relaxed uppercase tracking-wider">
             CURATED CUSTOM DOMINATION, BONDAGE PLAY, AND SENSORY TRAINING LOOPS. STRICTLY PROFESSIONAL. PRE-SCREENING AND FINANCIAL TRIBUTE RULES APPLY.
           </p>

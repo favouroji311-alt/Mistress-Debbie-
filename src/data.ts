@@ -40,7 +40,7 @@ export const KINK_CATEGORIES: KinkCategory[] = [
   {
     id: "worship",
     title: "Foot Worship & Trampling",
-    description: "Devote yourself entirely to the heels, arch, and leather boots of Mistress Debbie.",
+    description: "Devote yourself entirely to the heels, arch, and leather boots of Mistress Bella.",
     intensity: "Soft",
     icon: "Flame"
   },
@@ -66,7 +66,7 @@ export const GALLERY_ITEMS: SessionGalleryItem[] = [
     title: "Tribute Rituals",
     category: "Financial Domination",
     imageUrl: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=600&auto=format&fit=crop",
-    description: "Capturing the raw submission of wallets drained to elevate Debbie's standard."
+    description: "Capturing the raw submission of wallets drained to elevate Bella's standard."
   },
   {
     id: "gal-3",
@@ -100,7 +100,7 @@ export const GALLERY_ITEMS: SessionGalleryItem[] = [
 
 export const RULES_OF_THE_DUNGEON = [
   "Consent is paramount: Mistress operates on a strict Safe Word system (Red/Yellow/Green).",
-  "Respect the boundaries: Debbie's personal safety, privacy, and identity are non-negotiable.",
+  "Respect the boundaries: Bella's personal safety, privacy, and identity are non-negotiable.",
   "Financial tribute is required prior to any custom consultation or session finalization.",
   "Hygiene must be immaculate. Hard limits must be clearly and honestly submitted in advance.",
   "No touching of Mistress unless explicitly ordered to perform worship or massage tasks."
@@ -111,7 +111,7 @@ export const TESTIMONIALS: Testimonial[] = [
     id: "test-1",
     alias: "SUBMISSIVE_402",
     role: "Rope & Sensation Play",
-    text: "THE ABSOLUTE PINNACLE OF PROFESSIONAL DOMINATION. MISTRESS DEBBIE'S EXECUTION OF SHIBARI IS ELEGANT AND METICULOUSLY CALIBRATED. EVERY BOUNDARY NEGOTIATED IN THE PRE-SCREENING PROTOCOL WAS RESPECTED WITH FLAWLESS DISCIPLINE.",
+    text: "THE ABSOLUTE PINNACLE OF PROFESSIONAL DOMINATION. MISTRESS BELLA'S EXECUTION OF SHIBARI IS ELEGANT AND METICULOUSLY CALIBRATED. EVERY BOUNDARY NEGOTIATED IN THE PRE-SCREENING PROTOCOL WAS RESPECTED WITH FLAWLESS DISCIPLINE.",
     date: "JUNE 2026",
     verified: true
   },
@@ -127,7 +127,7 @@ export const TESTIMONIALS: Testimonial[] = [
     id: "test-3",
     alias: "TRIBUTE_SUB_X",
     role: "Financial Devotion",
-    text: "HER FINANCIAL DOMINATION IS EXQUISITE. DEBBIE COMMANDS TOTAL RESPECT AND ABSOLUTE DEVOTION. DRAINING MY LIMITS TO SERVE HER STANDARDS AND TRIBUTES IS A SUBLIME PRIVILEGE INDEED.",
+    text: "HER FINANCIAL DOMINATION IS EXQUISITE. BELLA COMMANDS TOTAL RESPECT AND ABSOLUTE DEVOTION. DRAINING MY LIMITS TO SERVE HER STANDARDS AND TRIBUTES IS A SUBLIME PRIVILEGE INDEED.",
     date: "JULY 2026",
     verified: true
   },

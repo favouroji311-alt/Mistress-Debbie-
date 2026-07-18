@@ -8,7 +8,7 @@ export const AboutMe = () => {
       {/* Hero Header for About Section */}
       <div className="text-center max-w-2xl mx-auto space-y-2">
         <span className="text-[10px] font-mono tracking-widest text-[#ff0000] uppercase font-bold">[THE MISTRESS BIOGRAPHY]</span>
-        <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter font-sans">PORTRAIT OF MISTRESS DEBBIE</h2>
+        <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter font-sans">PORTRAIT OF MISTRESS BELLA</h2>
         <p className="text-xs font-mono text-zinc-500 tracking-widest uppercase font-bold mt-1">
           [DECADE-LONG PROFESSIONAL SUPREMACY, METICULOUS CALIBRATION, AND ABSOLUTE DOMINANCE]
         </p>
@@ -21,8 +21,8 @@ export const AboutMe = () => {
         <div className="lg:col-span-5 relative overflow-hidden border border-white/10 bg-zinc-950 flex flex-col justify-between p-8 min-h-[400px]">
           <div className="absolute inset-0">
             <img 
-              src="/src/assets/images/debbie_about_portrait_1784187230162.jpg" 
-              alt="Mistress Debbie Portrait" 
+              src="/src/assets/images/bella_about_portrait_1784187230162.jpg" 
+              alt="Mistress Bella Portrait" 
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover opacity-75 filter brightness-90 contrast-125"
             />
@@ -36,7 +36,7 @@ export const AboutMe = () => {
           </div>
 
           <div className="relative z-10 space-y-3">
-            <h3 className="text-3xl font-black text-white uppercase font-sans tracking-tight">DEBBIE</h3>
+            <h3 className="text-3xl font-black text-white uppercase font-sans tracking-tight">BELLA</h3>
             <p className="text-xs font-mono text-zinc-400 leading-relaxed uppercase">
               “TRUE DOMINATION IS NOT AN ACT OF COERCION; IT IS THE ARCHITECTURE OF POWER, CALIBRATED TO FREEDOM.”
             </p>
@@ -62,7 +62,7 @@ export const AboutMe = () => {
                 <h4 className="text-sm font-bold font-mono tracking-wider text-white uppercase">[PHILOSOPHICAL APPROACH]</h4>
               </div>
               <p className="text-xs text-zinc-400 leading-relaxed font-mono uppercase">
-                MISTRESS DEBBIE TREATS KINK NOT AS MERELY PHYSICAL STIMULATION, BUT AS A SOPHISTICATED ART OF MENTAL AND SENSORY RE-ALIGNMENT. HER METHOD FOCUSES ON METICULOUS VERBAL DEGRADATION, DETAILED PHYSICAL RESTRAINT (SHIBARI), AND DYNAMIC TRIBUTE SACRIFICES. BY SUBMITTING ENTIRELY TO HER AUTOCRACY, THE SUBMISSIVE GAINS A DEEP, CATHARTIC ESCAPE FROM THE OPPRESSIVE WEIGHT OF EVERYDAY LEADERSHIP AND RESPONSIBILITY.
+                MISTRESS BELLA TREATS KINK NOT AS MERELY PHYSICAL STIMULATION, BUT AS A SOPHISTICATED ART OF MENTAL AND SENSORY RE-ALIGNMENT. HER METHOD FOCUSES ON METICULOUS VERBAL DEGRADATION, DETAILED PHYSICAL RESTRAINT (SHIBARI), AND DYNAMIC TRIBUTE SACRIFICES. BY SUBMITTING ENTIRELY TO HER AUTOCRACY, THE SUBMISSIVE GAINS A DEEP, CATHARTIC ESCAPE FROM THE OPPRESSIVE WEIGHT OF EVERYDAY LEADERSHIP AND RESPONSIBILITY.
               </p>
             </div>
 
@@ -73,7 +73,7 @@ export const AboutMe = () => {
                 <h4 className="text-sm font-bold font-mono tracking-wider text-white uppercase">[EXPERIENCE & MASTERY]</h4>
               </div>
               <p className="text-xs text-zinc-400 leading-relaxed font-mono uppercase">
-                WITH A REPUTATION BUILT OVER A DECADE WITHIN EUROPEAN SANCTUARIES, DEBBIE HAS MASTERED SECURE PHYSICAL SUSPENSION, ADVANCED DUNGEON TECHNOLOGY, AND PSYCHOLOGICAL CALIBRATION. HER EXPERIENCE SPANS INTENSE PAIN TITRATION, ABSOLUTE TEMPERATURE PLAY, AND SUBSTANTIAL FINANCIAL DOMINATION CONTRACTS, MAKING HER ONE OF THE MOST SOUGHT-AFTER AND HIGHLY ACCREDITED PRACTITIONERS.
+                WITH A REPUTATION BUILT OVER A DECADE WITHIN EUROPEAN SANCTUARIES, BELLA HAS MASTERED SECURE PHYSICAL SUSPENSION, ADVANCED DUNGEON TECHNOLOGY, AND PSYCHOLOGICAL CALIBRATION. HER EXPERIENCE SPANS INTENSE PAIN TITRATION, ABSOLUTE TEMPERATURE PLAY, AND SUBSTANTIAL FINANCIAL DOMINATION CONTRACTS, MAKING HER ONE OF THE MOST SOUGHT-AFTER AND HIGHLY ACCREDITED PRACTITIONERS.
               </p>
             </div>
 

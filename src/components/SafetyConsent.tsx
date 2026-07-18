@@ -22,7 +22,7 @@ export const SafetyConsent = () => {
             <h3 className="text-xl md:text-2xl font-black text-white uppercase font-sans tracking-tight">THE SSC & RACK CHARTER</h3>
           </div>
           <p className="text-xs text-zinc-400 font-mono leading-relaxed uppercase">
-            MISTRESS DEBBIE OPERATES STRICTLY UNDER THE STANDARDS OF SAFE, SANE, AND CONSENSUAL (SSC) AND RISK-AWARE CONSENSUAL KINK (RACK). UNDER NO CIRCUMSTANCES IS REAL HARASSMENT, NON-CONSENSUAL VIOLENCE, OR BOUNDARY VIOLATION TOLERATED inside this sanctuary. True dominance requires absolute trust. By surrendering your autonomy, you are placing your physical and mental well-being into expert hands, demanding the highest degree of professional ethics and responsibility.
+            MISTRESS BELLA OPERATES STRICTLY UNDER THE STANDARDS OF SAFE, SANE, AND CONSENSUAL (SSC) AND RISK-AWARE CONSENSUAL KINK (RACK). UNDER NO CIRCUMSTANCES IS REAL HARASSMENT, NON-CONSENSUAL VIOLENCE, OR BOUNDARY VIOLATION TOLERATED inside this sanctuary. True dominance requires absolute trust. By surrendering your autonomy, you are placing your physical and mental well-being into expert hands, demanding the highest degree of professional ethics and responsibility.
           </p>
         </div>
       </div>
@@ -150,7 +150,7 @@ export const SafetyConsent = () => {
           <div className="space-y-2">
             <h4 className="text-md font-black text-white uppercase font-sans tracking-tight">HYGIENE & PRO-LEVEL STANDARDS</h4>
             <p className="text-xs text-zinc-400 font-mono leading-relaxed uppercase">
-              MISTRESS DEBBIE HOLDS AN UNCOMPROMISING STANDARD OF SANITARY HYGIENE. ALL ROPES AND CUFFS ARE THOROUGHLY STERILIZED, AND CERTAIN IMPLEMENTS ARE SINGLE-USE ONLY. THE SUBMISSIVE MUST ARRIVE IN METICULOUS PHYSICAL CLEANLINESS. ANY VIOLATION OF REASONABLE HYGIENE OR BREACH OF THE INITIAL DECLARED HEALTH PROFILE WILL TERMINATE THE SESSIONS IMMEDIATELY, WITH THE PRE-PAID TRIBUTE RETAINED WITHOUT REFUND.
+              MISTRESS BELLA HOLDS AN UNCOMPROMISING STANDARD OF SANITARY HYGIENE. ALL ROPES AND CUFFS ARE THOROUGHLY STERILIZED, AND CERTAIN IMPLEMENTS ARE SINGLE-USE ONLY. THE SUBMISSIVE MUST ARRIVE IN METICULOUS PHYSICAL CLEANLINESS. ANY VIOLATION OF REASONABLE HYGIENE OR BREACH OF THE INITIAL DECLARED HEALTH PROFILE WILL TERMINATE THE SESSIONS IMMEDIATELY, WITH THE PRE-PAID TRIBUTE RETAINED WITHOUT REFUND.
             </p>
           </div>
         </div>
