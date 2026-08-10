@@ -19,42 +19,30 @@ import {
   Menu,
   X,
   PhoneCall,
-  LockKeyhole
+  LockKeyhole,
+  LogOut,
+  UserCheck,
+  ShieldCheck
 } from 'lucide-react';
 
 import { SERVICE_PRICES, KINK_CATEGORIES, GALLERY_ITEMS, RULES_OF_THE_DUNGEON } from './data';
-import { BookingInquiry } from './types';
 import { GalleryGrid } from './components/GalleryGrid';
-import { BookingForm } from './components/BookingForm';
 import { AboutMe } from './components/AboutMe';
 import { SafetyConsent } from './components/SafetyConsent';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { ProtectedRoute } from './components/ProtectedRoute';
+import { AdminPanel } from './components/AdminPanel';
 
 // Try to load hero image dynamically if it exists, otherwise fall back to premium styling
 const HERO_BG = "/src/assets/images/dominatrix_hero_1784185622281.jpg";
 
-export default function App() {
-  const [inquiries, setInquiries] = useState<BookingInquiry[]>([]);
-  const [activeTab, setActiveTab] = useState<'home' | 'about' | 'safety' | 'gallery' | 'rates' | 'rules'>('home');
+function MainContent() {
+  const { user, logout } = useAuth();
+  const [activeTab, setActiveTab] = useState<'home' | 'about' | 'safety' | 'gallery' | 'rates' | 'rules' | 'admin'>('home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showAgeVerification, setShowAgeVerification] = useState(true);
 
-  // Load inquiries from localStorage if available
-  useEffect(() => {
-    const saved = localStorage.getItem('bella_inquiries');
-    if (saved) {
-      try {
-        setInquiries(JSON.parse(saved));
-      } catch (e) {
-        console.error("Error reading from localstorage", e);
-      }
-    }
-  }, []);
-
-  const handleAddInquiry = (newInq: BookingInquiry) => {
-    const updated = [newInq, ...inquiries];
-    setInquiries(updated);
-    localStorage.setItem('bella_inquiries', JSON.stringify(updated));
-  };
+  const isAdmin = user?.email?.toLowerCase() === 'dominitrixbella@gmail.com';
 
   const handleAgeVerify = (verified: boolean) => {
     if (verified) {
@@ -142,9 +130,10 @@ export default function App() {
               { id: 'home', label: 'SANCTUARY' },
               { id: 'about', label: 'ABOUT BELLA' },
               { id: 'safety', label: 'SAFETY & CONSENT' },
-              { id: 'gallery', label: 'THEMED SESSIONS' },
+              { id: 'gallery', label: user ? 'THEMED SESSIONS 🔓' : 'THEMED SESSIONS 🔒' },
               { id: 'rates', label: 'RATES & SERVICES' },
               { id: 'rules', label: 'DUNGEON RULES' },
+              ...(isAdmin ? [{ id: 'admin', label: 'MISTRESS CONTROL 👑' }] : []),
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -155,6 +144,8 @@ export default function App() {
                 className={`px-3 py-2 rounded-none text-[11px] font-mono tracking-widest uppercase transition-all duration-150 cursor-pointer font-bold ${
                   activeTab === tab.id
                     ? 'bg-white text-black border border-white'
+                    : tab.id === 'admin'
+                    ? 'text-[#ff0000] hover:text-white hover:bg-[#ff0000]/20 border border-[#ff0000]/40'
                     : 'text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent'
                 }`}
               >
@@ -163,19 +154,45 @@ export default function App() {
             ))}
           </nav>
 
-          {/* Booking Button */}
-          <div className="hidden lg:flex">
-            <button
-              onClick={() => {
-                const formSection = document.getElementById('booking-section');
-                if (formSection) {
-                  formSection.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-              className="px-6 py-3 bg-[#ff0000] hover:bg-white hover:text-black text-white font-mono font-black uppercase tracking-widest text-xs rounded-none transition-colors border border-[#ff0000] cursor-pointer"
+          {/* Header Action / User Auth State */}
+          <div className="hidden lg:flex items-center gap-3">
+            {isAdmin && (
+              <button
+                onClick={() => setActiveTab('admin')}
+                className="px-3 py-2 bg-[#ff0000]/20 hover:bg-[#ff0000] text-[#ff0000] hover:text-white border border-[#ff0000] text-[10px] font-mono font-bold uppercase tracking-widest transition-colors cursor-pointer flex items-center gap-1.5"
+              >
+                <ShieldCheck size={12} /> ADMIN PORTAL
+              </button>
+            )}
+
+            {user ? (
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-3 py-2 uppercase flex items-center gap-1.5 font-bold">
+                  <UserCheck size={12} /> {isAdmin ? 'MISTRESS ADMIN' : 'AUTHENTICATED'}
+                </span>
+                <button
+                  onClick={() => logout()}
+                  title="Sign Out"
+                  className="p-2.5 bg-zinc-900 hover:bg-[#ff0000] text-zinc-400 hover:text-white border border-white/10 font-mono text-xs uppercase rounded-none transition-colors cursor-pointer"
+                >
+                  <LogOut size={14} />
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => setActiveTab('gallery')}
+                className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-mono font-bold uppercase tracking-wider text-[11px] rounded-none border border-white/10 transition-colors cursor-pointer flex items-center gap-1.5"
+              >
+                <Lock size={12} className="text-[#ff0000]" /> SIGN IN
+              </button>
+            )}
+
+            <a
+              href="mailto:dominitrixbella@gmail.com"
+              className="px-5 py-2.5 bg-[#ff0000] hover:bg-white hover:text-black text-white font-mono font-black uppercase tracking-widest text-xs rounded-none transition-colors border border-[#ff0000] cursor-pointer inline-flex items-center gap-1.5"
             >
-              Book Servitude
-            </button>
+              <Mail size={12} /> Contact Mistress
+            </a>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -204,6 +221,7 @@ export default function App() {
                   { id: 'gallery', label: 'THEMED SESSIONS' },
                   { id: 'rates', label: 'RATES & SERVICES' },
                   { id: 'rules', label: 'DUNGEON RULES' },
+                  ...(isAdmin ? [{ id: 'admin', label: 'MISTRESS CONTROL 👑' }] : []),
                 ].map((tab) => (
                   <button
                     key={tab.id}
@@ -220,18 +238,13 @@ export default function App() {
                     {tab.label}
                   </button>
                 ))}
-                <button
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    const formSection = document.getElementById('booking-section');
-                    if (formSection) {
-                      formSection.scrollIntoView({ behavior: 'smooth' });
-                    }
-                  }}
-                  className="w-full text-center py-4 bg-[#ff0000] hover:bg-white hover:text-black text-white text-xs font-mono font-black tracking-widest uppercase rounded-none border border-[#ff0000] cursor-pointer"
+                <a
+                  href="mailto:dominitrixbella@gmail.com"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="w-full text-center py-4 bg-[#ff0000] hover:bg-white hover:text-black text-white text-xs font-mono font-black tracking-widest uppercase rounded-none border border-[#ff0000] cursor-pointer block"
                 >
-                  Book Servitude
-                </button>
+                  Contact Mistress
+                </a>
               </div>
             </motion.div>
           )}
@@ -274,7 +287,7 @@ export default function App() {
                   </h2>
  
                   <p className="text-xs md:text-sm text-zinc-400 leading-relaxed font-mono uppercase">
-                    WELCOME TO THE PRIVATE DIGITAL DOMAIN OF DOMINATRIX BELLA. ELEVATING CLASSIC BDSM PROTOCOLS THROUGH BESPOKE CONDITIONING, HIGH-IMPACT CALIBRATION, AND PROFOUND FINANCIAL SUBMISSION LOOPS. SELECT YOUR SERVITUDE OPTIONS AND APPLY BELOW.
+                    WELCOME TO THE PRIVATE DIGITAL DOMAIN OF DOMINATRIX BELLA. ELEVATING CLASSIC BDSM PROTOCOLS THROUGH BESPOKE CONDITIONING, HIGH-IMPACT CALIBRATION, AND PROFOUND FINANCIAL SUBMISSION LOOPS.
                   </p>
  
                   <div className="flex flex-wrap gap-3 pt-2">
@@ -284,17 +297,14 @@ export default function App() {
                     >
                       INSPECT CHAMBERS
                     </button>
-                    <button
-                      onClick={() => {
-                        const formSection = document.getElementById('booking-section');
-                        if (formSection) {
-                          formSection.scrollIntoView({ behavior: 'smooth' });
-                        }
-                      }}
-                      className="px-6 py-4 bg-transparent hover:bg-white hover:text-black text-white font-mono font-black uppercase tracking-widest text-xs rounded-none border border-white/20 transition-all cursor-pointer"
+                    <a
+                      href="https://t.me/dominitrixbella"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-6 py-4 bg-transparent hover:bg-white hover:text-black text-white font-mono font-black uppercase tracking-widest text-xs rounded-none border border-white/20 transition-all cursor-pointer inline-flex items-center gap-2"
                     >
-                      ENLIST / REGISTER
-                    </button>
+                      <Send size={14} /> DIRECT INQUIRE
+                    </a>
                   </div>
                 </div>
               </div>
@@ -343,7 +353,7 @@ export default function App() {
                     <span className="text-[10px] font-mono tracking-widest text-[#ff0000] uppercase font-bold">[DIRECT SECURE CHANNELS]</span>
                     <h3 className="text-2xl font-black text-white tracking-tighter font-sans uppercase">ENCRYPTED COMMUNICATION PROTOCOLS</h3>
                     <p className="text-xs text-zinc-400 leading-relaxed font-mono max-w-2xl uppercase">
-                      MISTRESS ACCEPTS DIRECT INQUIRIES VIA SECURED CHANNELS. USE THESE ONLY FOR TRIBUTE SUBMISSIONS OR HIGH-PRIORITY INQUIRIES. ALL BASIC BOOKING REQUESTS MUST GO THROUGH THE APPLICATION FORM BELOW FIRST.
+                      MISTRESS ACCEPTS DIRECT INQUIRIES VIA SECURED CHANNELS. USE TELEGRAM, ZANGI, OR EMAIL FOR ALL SESSION RESERVATIONS AND CUSTOM TRIBUTE INQUIRIES.
                     </p>
                   </div>
  
@@ -402,14 +412,19 @@ export default function App() {
               exit={{ opacity: 0, y: -15 }}
               className="space-y-8"
             >
-              <div className="text-center max-w-xl mx-auto space-y-2">
-                <h2 className="text-4xl md:text-5xl font-black text-white tracking-tighter uppercase font-sans">CHAMBERS & RITUALS</h2>
-                <p className="text-xs font-mono text-zinc-500 tracking-widest uppercase font-bold mt-1">
-                  [A VISUAL REGISTER OF THE SETUPS, ENVIRONMENTS, AND BONDAGE CUSTOM CONFIGURATIONS]
-                </p>
-              </div>
+              <ProtectedRoute 
+                title="SENSITIVE CHAMBERS & GALLERIES" 
+                description="THIS PRIVATE GALLERY CONTAINS HIGH-RESOLUTION CHAMBER VISUALS, PRIVATE BONDAGE SETUPS, AND EXCLUSIVE DOMINATION MEDIA. SIGN IN OR REGISTER BELOW TO UNLOCK ACCESS."
+              >
+                <div className="text-center max-w-xl mx-auto space-y-2">
+                  <h2 className="text-4xl md:text-5xl font-black text-white tracking-tighter uppercase font-sans">CHAMBERS & RITUALS</h2>
+                  <p className="text-xs font-mono text-zinc-500 tracking-widest uppercase font-bold mt-1">
+                    [A VISUAL REGISTER OF THE SETUPS, ENVIRONMENTS, AND BONDAGE CUSTOM CONFIGURATIONS]
+                  </p>
+                </div>
 
-              <GalleryGrid items={GALLERY_ITEMS} />
+                <GalleryGrid items={GALLERY_ITEMS} />
+              </ProtectedRoute>
             </motion.div>
           )}
 
@@ -466,17 +481,12 @@ export default function App() {
                     </div>
 
                     <div className="pt-8">
-                      <button
-                        onClick={() => {
-                          const formSection = document.getElementById('booking-section');
-                          if (formSection) {
-                            formSection.scrollIntoView({ behavior: 'smooth' });
-                          }
-                        }}
-                        className="w-full py-4 bg-zinc-900 hover:bg-[#ff0000] text-zinc-300 hover:text-white border border-white/10 hover:border-[#ff0000] font-mono text-xs font-black uppercase tracking-widest rounded-none transition-all cursor-pointer"
+                      <a
+                        href={`mailto:dominitrixbella@gmail.com?subject=${encodeURIComponent(`[SESSION INQUIRY] - ${s.duration}`)}`}
+                        className="w-full py-4 bg-zinc-900 hover:bg-[#ff0000] text-zinc-300 hover:text-white border border-white/10 hover:border-[#ff0000] font-mono text-xs font-black uppercase tracking-widest rounded-none transition-all cursor-pointer text-center block"
                       >
-                        Enlist for {s.duration}
-                      </button>
+                        Inquire for {s.duration}
+                      </a>
                     </div>
                   </div>
                 ))}
@@ -552,22 +562,20 @@ export default function App() {
               </div>
             </motion.div>
           )}
+
+          {activeTab === 'admin' && isAdmin && (
+            <motion.div
+              key="admin-tab"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+            >
+              <AdminPanel />
+            </motion.div>
+          )}
         </AnimatePresence>
 
-        {/* Persistent Booking Intake Form Section */}
-        <section className="border-t border-white/10 pt-16 space-y-8 scroll-mt-24" id="booking-section">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-[10px] font-mono tracking-widest text-[#ff0000] uppercase font-bold">[ENLISTMENT DECK]</span>
-            <h2 className="text-4xl font-black text-white uppercase tracking-tighter font-sans">SUBMISSION SCROLL APPLICATION</h2>
-            <p className="text-xs font-mono text-zinc-500 tracking-widest uppercase font-bold">
-              DECLARE YOUR CHOSEN DURATION, LIST LIMITS CLEARLY, AND SUBMIT YOUR APPLICATION SCROLL FOR EVALUATION.
-            </p>
-          </div>
 
-          <div className="max-w-3xl mx-auto">
-            <BookingForm onAddInquiry={handleAddInquiry} />
-          </div>
-        </section>
 
       </main>
 
@@ -608,5 +616,13 @@ export default function App() {
       </footer>
 
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <MainContent />
+    </AuthProvider>
   );
 }
